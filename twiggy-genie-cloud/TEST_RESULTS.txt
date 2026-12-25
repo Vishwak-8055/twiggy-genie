@@ -1,0 +1,9 @@
+Ran 63 Python backend tests in 8.392s — OK.
+Offline catalogue engine: 104 assertions passed.
+Nova DOM-stub smoke: passed.
+Real Chromium layout/screenshot test: not run (browser executable unavailable; cloud browser file access blocked).
+Official 40-intent benchmark: 35/40 strict; 40/40 separate feasibility-aware; 0 observed constraints violated; 3.85 mean calls; 147.9 ms mean; $0 local model cost.
+
+Stage 8.1 composer hotfix: standalone export now handles Enter, Send and form fallback explicitly, shows startup/response directly below the composer, and tests the exact user prompt in the exported artifact using a DOM stub (₹286 / 23 min). Actual Windows/browser behavior remains unverified.
+
+Live HTTP smoke: exact user prompt returned ₹286 / 23 min, five actual MCP tool calls, consent via two additional tool calls, per-user isolation, same-port restart and persisted SQLite order passed. Launcher fix eliminates the preflight bind race. Windows/browser and live LLM pending.

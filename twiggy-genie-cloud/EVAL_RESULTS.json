@@ -1,0 +1,11 @@
+{
+  "count": 40,
+  "success": 35,
+  "constraint_violations": 0,
+  "feasibility_aware_success": 40,
+  "feasibility_note": "Separate non-official behavior metric: original expected outcome pass OR proven zero exact catalog matches with no mutation/order and safe alternatives. Original score unchanged.",
+  "avg_tool_calls": 3.85,
+  "avg_latency_ms": 147.9,
+  "cost_usd": 0,
+  "cost_note": "Local mode: no model requests. Otherwise use provider billing; not estimated."
+}

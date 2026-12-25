@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: python -m pip install -r requirements.txt && python -m scripts.fetch_dataset
+    startCommand: python -m scripts.deploy
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: TWIGGY_DB
+        value: /tmp/twiggy.sqlite3
+      - key: TWIGGY_EVAL_ENABLED
+        value: "1"

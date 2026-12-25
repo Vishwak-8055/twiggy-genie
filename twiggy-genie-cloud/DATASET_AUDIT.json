@@ -1,0 +1,54 @@
+{
+  "files_sha256": {
+    "restaurants": "4b5456c2fc5d90e8f641a93bf0ed376503597e3eab25f3b7b5b1142235eaed08",
+    "dishes": "c83e1dea36bc499cc46e5b01205694a7c3315d16720ab6caea08b3ed15b15c23",
+    "intents": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc"
+  },
+  "restaurants": 120,
+  "dishes": 3000,
+  "intents": 40,
+  "cities": {
+    "Bengaluru": 20,
+    "Mumbai": 20,
+    "Delhi": 20,
+    "Hyderabad": 20,
+    "Pune": 20,
+    "Chennai": 20
+  },
+  "closed_restaurants": 9,
+  "diet_counts": {
+    "veg": 2032,
+    "nonveg": 775,
+    "egg": 193
+  },
+  "jain_friendly": 768,
+  "spice_counts": {
+    "0": 430,
+    "1": 535,
+    "2": 648,
+    "3": 698,
+    "4": 502,
+    "5": 187
+  },
+  "allergen_counts": {
+    "gluten": 732,
+    "tree_nut": 348,
+    "peanut": 372,
+    "soy": 375,
+    "dairy": 860,
+    "egg": 255,
+    "shellfish": 191
+  },
+  "nonstandard_description_ids": [
+    "R007",
+    "R023",
+    "R041",
+    "R058",
+    "R077",
+    "R096",
+    "R111",
+    "R118"
+  ],
+  "intent_5_paneer_biryani_in_pune": 0,
+  "intent_6_exact_restaurant": 0
+}
