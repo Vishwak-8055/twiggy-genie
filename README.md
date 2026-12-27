@@ -1,6 +1,3 @@
-cd /workspaces/twiggy-genie
-
-cat > README.md <<'EOF'
 # Twiggy Genie
 
 ### Discover. Decide. Dine.
