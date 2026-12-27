@@ -7,3 +7,58 @@ Official 40-intent benchmark: 35/40 strict; 40/40 separate feasibility-aware; 0 
 Stage 8.1 composer hotfix: standalone export now handles Enter, Send and form fallback explicitly, shows startup/response directly below the composer, and tests the exact user prompt in the exported artifact using a DOM stub (₹286 / 23 min). Actual Windows/browser behavior remains unverified.
 
 Live HTTP smoke: exact user prompt returned ₹286 / 23 min, five actual MCP tool calls, consent via two additional tool calls, per-user isolation, same-port restart and persisted SQLite order passed. Launcher fix eliminates the preflight bind race. Windows/browser and live LLM pending.
+
+Live marketplace: 64/64 backend tests passed; Node JS syntax checks passed. Official local eval: 35/40 strict, 40/40 separate feasibility-aware metric, 0 observed constraint violations, 3.85 avg calls, 497.5 ms mean. Live LLM/browser still not verified.
+
+Intelligence safety refinement: 68/68 backend tests passed, JS syntax checked; local official eval 35/40 strict, separate 40/40 feasibility-aware, zero observed violations. Provider 429 fallback simulated and verified; live provider/browser pending.
+
+Atelier upgrade: 74/74 backend unit/integration tests passed, including the reported mild vegetarian dinner, dietary conflict, nonveg-only request, full REST catalogue, simulated model contradiction, completed-order feedback ownership. JS syntax and HTML unique-ID checks passed. HTTP-backed DOM contract smoke passed: authentic catalogue, dish details, comparison, reported dinner request, constraint chips, explicit preview/confirmation and simulated order via MCP/SSE. Not a Chromium layout test: executable was unavailable. Official eval: 35/40 strict, 40/40 separate feasibility-aware, 0 observed constraint violations, 3.85 calls, 522.0 ms mean, $0 local-mode cost. Live provider and user Codespace rendering not verified.
+
+Reliability 0.6.0: 89/89 Python tests passed (including new cross-channel
+allergy/limit/quantity, session consent, logout, stale cart, group budget and
+expiry tests). Official eval 35/40 strict, 40/40 separately feasibility-aware,
+0 observed violations, 3.85 calls, 527.1 ms mean, $0 model mode. HTTP-backed
+DOM-contract smoke and actual MCP/SSE order, multi-user isolation, restart and
+SQLite persistence passed. JS syntax checked. Live Gemini and fully rendered
+browser not verified in this environment. No guarantee of exhaustive correctness.
+
+0.7.0: 96 local automated tests passed. Verified whole-basket MCP checkout,
+atomic batch rollback, persisted constraints, one-version edit, stale replay,
+read-only discovery and ambiguous selection handling. Official eval 35/40
+strict, separate 40/40 feasibility-aware, zero observed violations, 3.85 calls,
+564.0 ms mean, $0 local model cost. HTTP-backed DOM contract and simulated
+order/restart checks rerun. Live LLM and rendered real browser pending.
+
+0.7.1: 102 automated tests passed. New tests reproduce possible model-induced
+false refusals (allergen aliases, generic/excluded search terms, invented
+numeric limits and quantities), preserve explicitly unknown exclusions and
+exercise the corrected model interpretation via actual MCP. Gemini connected
+in the user session but its first live diagnostic failed; exact original
+interpretation was not logged. A new live retry is required.
+Full regression certification also passed: strict 35/40, supplementary
+40/40 feasibility-aware, zero observed constraint violations, 3.85 average
+tool calls, 560.2 ms average local latency, $0 model cost; HTTP DOM-contract,
+actual MCP/SSE and restart persistence passed. Real browser test skipped.
+
+0.8.0 contextual concierge: 107 automated tests passed (16.147 s).
+New integration tests exercise price-ranked options, comparative requests and
+grounded informational answers without adding food, session/version-bound
+option selection, mock-provider context through actual MCP, and a cheaper
+replacement. Full official suite: 35/40 strict, 40/40 supplementary
+feasibility-aware, 0 observed constraint violations, 3.85 average tool calls,
+533.7 ms mean latency, $0 local model cost. HTTP/MCP-backed DOM contract
+including numbered option selection, explicit checkout consent, and restart
+persistence passed. New version actual provider and rendered browser not yet
+verified. No official expected outcomes or catalogue data altered.
+
+0.8.1 grounded reference correction: 110 tests passed (19.805 s). The
+operator's 0.8.0 actual provider run passed comparison and selection, failed
+the third factual follow-up because of a stale inferred option number.
+Reproduced through a mock provider plus actual authenticated MCP; corrected
+with explicit ordinal scope and stable context. The regression also verifies
+explicit expired recommendation rejection, actual cart ordinal inspection,
+unchanged cart and no order. Official local benchmark: 35/40 strict,
+40/40 supplementary feasibility-aware, zero observed constraint violations,
+3.85 mean calls, 599.7 ms mean local latency, $0 model cost in local mode.
+HTTP/MCP DOM contract passed; rendered browser and corrected version's
+actual provider retry remain pending.

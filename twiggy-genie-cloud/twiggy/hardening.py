@@ -4,7 +4,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 class GuardMiddleware(BaseHTTPMiddleware):
     """Local single-worker abuse protection. Deployment still needs edge limits."""
-    limits={"/api/auth/login":20,"/api/auth/signup":30,"/api/eval/token":160,"/api/genie/chat":180,"/api/genie/stream":180,"/api/genie/cart":180,"/api/groups":60,"/api/groups/join":60}
+    limits={"/api/auth/login":20,"/api/auth/signup":30,"/api/eval/token":160,"/api/genie/chat":180,"/api/genie/stream":180,"/api/genie/cart":180,"/api/genie/catalog":180,"/api/groups":60,"/api/groups/join":60}
     def __init__(self,app):
         super().__init__(app);self.buckets=OrderedDict()
     async def dispatch(self,request,call_next):
@@ -29,7 +29,7 @@ class GuardMiddleware(BaseHTTPMiddleware):
         response.headers.setdefault("X-Content-Type-Options","nosniff")
         response.headers.setdefault("Referrer-Policy","no-referrer")
         response.headers.setdefault("X-Frame-Options","DENY")
-        response.headers.setdefault("Permissions-Policy","camera=(), geolocation=(), microphone=(self)")
+        response.headers.setdefault("Permissions-Policy","camera=(), geolocation=(self), microphone=(self)")
         if request.url.path=="/" or request.url.path.startswith("/assets/"):
             response.headers.setdefault("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
         if request.url.path.startswith("/api/") or request.url.path=="/mcp":response.headers.setdefault("Cache-Control","no-store")

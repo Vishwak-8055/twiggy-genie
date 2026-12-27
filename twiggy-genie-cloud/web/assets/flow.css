@@ -1,0 +1,61 @@
+/* One compact glass composer; commerce cards remain readable ivory. */
+html.genie-flow .nova-grid{grid-template-columns:minmax(0,1fr)!important}
+html.genie-flow .nova-primary{min-width:0}
+html.genie-flow .crown-cartbar{display:none!important}
+html.genie-flow #home[data-experience=genie] #live-composer.genie-bottom-composer{
+ width:min(720px,calc(100vw - 28px));padding:6px 8px 4px;
+ bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:21px;
+ background:rgba(17,31,43,.83);border:1px solid rgba(255,221,158,.58);
+ color:#fff6e5;box-shadow:0 10px 42px #08142155,inset 0 1px 0 #ffffff21;
+ backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)
+}
+html.genie-flow #live-composer.genie-bottom-composer .composer{padding:3px;gap:5px;background:rgba(255,255,255,.09);border:1px solid #ffffff38;border-radius:15px}
+html.genie-flow #live-composer.genie-bottom-composer #message{min-height:40px;color:#fffaf0;font-size:15px;padding:8px 9px}
+html.genie-flow #live-composer.genie-bottom-composer #message::placeholder{color:#e2e2dc}
+html.genie-flow #live-composer.genie-bottom-composer #voice,html.genie-flow .flow-more-button{background:#2b4050;color:#fff6e5;border:1px solid #72818a;min-height:40px;min-width:42px;flex:none;border-radius:11px;padding:5px 8px}
+html.genie-flow #live-composer.genie-bottom-composer #voice.voice-listening{background:#a13b49;color:#fff}
+html.genie-flow #live-composer.genie-bottom-composer #send{min-height:40px;min-width:54px;background:#ffc252;color:#17232d;border-radius:11px}
+html.genie-flow #live-composer.genie-bottom-composer #handsfree-toggle{min-height:40px;padding:6px 9px;border-radius:11px}
+html.genie-flow .flow-more-button{font-size:24px;line-height:1;min-width:36px}
+html.genie-flow #live-composer.genie-bottom-composer .composer-feedback{color:#ede5d6;font-size:11px;margin:2px 0 0;padding:0 5px;line-height:1.35;max-height:29px;overflow:auto}
+.flow-extras[hidden],.flow-cart[hidden]{display:none!important}
+.flow-extras{position:absolute;bottom:calc(100% + 8px);left:0;right:0;padding:12px;background:#fffaf0;color:#17232d;border:1px solid #bba26b;border-radius:16px;box-shadow:0 9px 30px #08142144}
+html.genie-flow #live-composer.genie-bottom-composer .flow-extras .genie-language-bar{color:#243947;flex-wrap:wrap}
+html.genie-flow #home[data-experience=genie]{padding-bottom:calc(var(--genie-composer-height,80px) + 38px)!important}
+html.genie-flow :is(#recommendations,#catalog-status,.command-dock,.trinity-count){scroll-margin-top:calc(var(--flow-header-height,85px) + 14px)!important;scroll-margin-bottom:calc(var(--genie-composer-height,80px) + 24px)}
+.flow-cart{position:fixed;z-index:94;right:14px;top:calc(var(--flow-header-height,72px) + 10px);bottom:12px;width:min(420px,calc(100vw - 28px));display:flex;flex-direction:column;background:#fffaf0;color:#17232d;border:1px solid #b9a77d;border-radius:20px;box-shadow:0 16px 54px #09142066;overflow:hidden}
+html.flow-genie .flow-cart{bottom:calc(var(--genie-composer-height,80px) + 22px + env(safe-area-inset-bottom,0px))}
+.flow-cart-header{display:flex;align-items:center;justify-content:space-between;flex:none;padding:12px 16px;background:#142634;color:#fff6e5;border-bottom:2px solid #ffbd4b}
+.flow-cart-title{font-size:20px;color:#fff6e5!important;margin:0}
+.flow-close{border:1px solid #718390;background:#263b4a;color:#fff;min-width:40px;height:40px;border-radius:12px;font-size:24px;line-height:1}
+.flow-cart-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:10px}
+html.genie-flow .flow-cart .table-area{position:static!important;top:auto!important;width:100%;max-height:none!important;margin:0!important;padding:12px;box-shadow:none;background:#fffdf7;color:#17232d;border:1px solid #ded2bd;border-radius:14px}
+html.genie-flow .flow-cart .table-area .sectiontitle h2{font-size:18px}
+.flow-cart #crown-payment{margin:0 0 10px;position:static;max-width:none}
+.flow-cart :is(.cart-signal,.totals,.cart-detail,.actions){color:#17232d}
+.flow-cart :is(button,select):focus-visible,.flow-more-button:focus-visible{outline:3px solid #d89226;outline-offset:2px}
+@media(max-width:540px){
+ html.genie-flow #home[data-experience=genie] #live-composer.genie-bottom-composer{width:calc(100vw - 12px);padding:5px 5px 3px;bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+ html.genie-flow #live-composer.genie-bottom-composer .composer{gap:3px;padding:2px}
+ html.genie-flow #live-composer.genie-bottom-composer #message{font-size:16px;padding:5px;min-width:55px}
+ html.genie-flow #live-composer.genie-bottom-composer #voice{min-width:40px;padding:4px}
+ html.genie-flow #live-composer.genie-bottom-composer #send{min-width:40px;padding:5px}
+ html.genie-flow #live-composer.genie-bottom-composer #handsfree-toggle{min-width:40px;padding:4px}
+ html.genie-flow .flow-more-button{min-width:34px;padding:4px}
+ .flow-cart{right:6px;width:calc(100vw - 12px);border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){.flow-cart,.flow-extras{scroll-behavior:auto}}
+
+/* Resonance: keep the chat scroll chain natural and display a small basket only when nonempty. */
+html.genie-flow #home[data-experience=genie] #chatlog{overscroll-behavior-y:auto;touch-action:pan-y}
+html.genie-flow .crown-preferences .trinity-profile .ghost{margin-left:0!important}
+html.genie-flow #home .welcome::after{background-image:linear-gradient(90deg,#091722 0%,#09172200 24%,#09172200 88%,#09172228),var(--flow-hero-food,url('/assets/orbit/market/food/veg-dum-biryani.webp'))}
+.flow-mini-cart[hidden]{display:none!important}
+.flow-mini-cart{position:absolute;left:calc(100% + 10px);bottom:3px;width:174px;max-width:174px;text-align:left;display:grid;gap:2px;padding:9px 12px;color:#fff5df;background:rgba(17,31,43,.91);backdrop-filter:blur(18px);border:1px solid #ffd18a96;border-radius:15px;box-shadow:0 7px 22px #07101b42;min-height:56px}
+.flow-mini-name{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.flow-mini-total{font-size:14px;color:#ffd077;font-weight:800}
+.flow-mini-cart:focus-visible{outline:3px solid #ffd077;outline-offset:3px}
+html.flow-cart-open .flow-mini-cart{display:none}
+@media(max-width:1120px){.flow-mini-cart{left:auto;right:0;bottom:calc(100% + 7px);min-height:34px;display:flex;width:auto;max-width:min(280px,85vw);gap:8px;align-items:center;padding:6px 10px}.flow-mini-name{max-width:135px}.flow-mini-total{white-space:nowrap;font-size:12px}html.flow-has-cart #home[data-experience=genie]{padding-bottom:calc(var(--genie-composer-height,80px) + 76px)!important}html.flow-has-cart.flow-genie .flow-cart{bottom:calc(var(--genie-composer-height,80px) + 66px + env(safe-area-inset-bottom,0px))}}
+
+.flow-hero-label{position:absolute;right:12px;bottom:9px;z-index:2;max-width:35%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#0b1722db;color:#fff5df;border:1px solid #eee3b755;padding:5px 8px;border-radius:8px;font-size:11px;pointer-events:none}.flow-hero-label[hidden]{display:none!important}

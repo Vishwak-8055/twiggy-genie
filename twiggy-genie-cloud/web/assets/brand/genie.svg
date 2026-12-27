@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Twiggy Genie">
+<defs><linearGradient id="flame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fb5729"/><stop offset="1" stop-color="#e62e12"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffcf5a"/><stop offset="1" stop-color="#e49a18"/></linearGradient></defs>
+<path fill="url(#flame)" d="M88 8c13-4 29 0 35 10 8 16-10 27-31 36C64 65 55 73 62 86c6 11 27 13 55 2 11-4 19-12 22-19 18 10 19 27 10 40-10 15-39 23-51 34-7 6-10 13-9 21-13-1-17-10-13-19 6-12 19-18 30-26-27 8-63 10-85-2C-2 104 6 80 26 65c17-13 42-21 65-31 10-5 16-13 8-17-5-3-10-2-15-2-4 0-4-5 4-7Z"/>
+<ellipse cx="83" cy="76" rx="4.5" ry="7" fill="#542013"/><ellipse cx="104" cy="72" rx="4.5" ry="7" fill="#542013"/>
+<path fill="url(#gold)" d="M149 35q4-5 9-4l5 5-15 17q-4 2-5-2Zm9 23 15-2q5 1 4 7l-20 5q-6-1 1-10Zm0 17 13 7q5 3 1 9l-17-8q-4-5 3-8Z"/>
+<path d="M63 153h63c7 0 12 3 11 7-4 13-17 20-42 20s-39-7-43-20c-1-4 4-7 11-7Z" fill="url(#gold)"/>
+<ellipse cx="95" cy="159" rx="40" ry="6.5" fill="#fff7dd" stroke="#e69a1d" stroke-width="3"/>
+</svg>

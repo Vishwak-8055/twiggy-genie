@@ -75,3 +75,77 @@ The cinematic shell coordinates three visual modes. The canvas city uses local x
 
 ## Stage 8: Nova live/standalone boundary
 The live UI uses a single fresh CSS file. A new authenticated /api/genie/cart endpoint accepts an existing dish ID and desired quantity, reuses the per-user agent lock and saved Intent, clears pending consent, calls view_cart and add_to_cart through official MCP, and validates the resulting cart with its original request guard/budget. The standalone is an explicitly separate local demo, sharing the UI but embedding its own bounded syntactic parser, public dataset fields, in-memory cart and simulator; it cannot contact real MCP, authenticate, or place real orders. The 3,000-dish fixture excludes descriptions and is outside the web root. The offline engine does not replace the official server or evaluation results.
+
+## Reliability upgrade 0.6.0
+- SQLite transactions now enforce persisted request constraints at all cart
+  increases, replacements, previews, placement and group import. Direct
+  REST/MCP calls cannot omit them by leaving optional guard fields out.
+- An atomic profile/context/version read and expected-version checks protect
+  against stale cart mutations and stale requests after a reset/profile change.
+  Context changes revoke prior confirmations. External placement clears meal
+  context in the same transaction. Reductions are intentionally allowed even
+  when the remaining cart is invalid; checkout still fails closed.
+- Chat confirmation is session-bound, not just user-bound; an explicit logout
+  revokes the presented token (REST and MCP). External MCP confirmation tokens
+  remain per-user according to the specified contract. The model never sees
+  confirmation IDs. In-memory pending chat approval is intentionally lost on
+  restart/eviction; a new preview is required.
+- Natural allergy declarations and unsupported exclusions persist on the server.
+  Invalid monetary/quantity input and different-city requests clarify rather
+  than silently resetting defaults. The local parser and provider tool schema
+  share deterministic constraint extraction.
+- Group checkout rechecks each participant's current budget (conservatively
+  attributes any surviving original portions to each contributor), protects
+  participant restrictions, and prevents aggregated quantities above cart limits.
+- `scripts.certify` runs on temporary state without provider credentials.
+  Live-provider and true-browser tests are opt-in and separately reported.
+  Single-worker SQLite and an in-memory session-lock registry remain the design
+  boundary; no production load or external provider claims are made.
+
+## 0.7.0 Whole-basket transaction
+The existing MCP add_to_cart and REST cart edit accept either the original
+single-item arguments or a bounded list of up to six distinct dish IDs with
+positive integer quantities. Mixing the two shapes is rejected. Batch lines
+share one SQLite write transaction, one version increment, persisted guards,
+and an optional expected-version check; a failure rolls back every line.
+Genie uses the same MCP search/menu/add/preview tools for explicitly recognized
+multi-dish requests, with a cheapest-remaining reserve heuristic (not a global
+optimum) and no partial additions. Read-only browse requests return actual
+eligible options and do not add to cart. All placement still uses normal
+single-use confirmation and additional high-value review.
+
+## 0.8.0 Contextual concierge
+
+The configured provider receives typed context drawn from the authenticated
+cart and a bounded recent option snapshot, not a global menu prompt, private
+address, bearer token, confirmation ID or raw restaurant descriptions.
+A structured model action distinguishes read-only browse/compare/inspect/help
+from selection, mutation and consent. Deterministic evidence reconciliation
+protects explicit restrictions and blocks ambiguous selections. No function
+provided to the model can place an order. Read-only comparison does not create
+a cart line; option references bind to the session hash, cart version and
+monotonic ten-minute expiry. They are intentionally ephemeral and do not
+survive process restart. Selection re-reads the authenticated menu and uses
+the existing atomic cart guard and expected version. Search sorting is
+computed from catalogue data before result truncation. User-facing factual
+answers stay grounded in structured tool results; unsupported claims are
+not generated. The fallback remains bounded local interpretation and is
+explicitly identified when the provider is unavailable.
+
+The service is a genuine working **simulated-commerce** implementation of the
+contest protocol, not a real restaurant network or payment service.
+Production integration would require authorized vendor systems, reliable
+inventory/ingredient data, payment and refund infrastructure, privacy review,
+operational monitoring, and load-tested persistent deployment.
+
+### 0.8.1 Reference scope
+
+Only the literal ordinal from the current factual question may reference a
+numbered option or cart item. The current cart and numbered recommendation
+snapshot are separate namespaces. Explicit cart ordinals resolve against the
+authenticated cart, whereas explicit recommendation ordinals remain subject
+to session, cart-version and expiry checks. Unnumbered factual requests use
+the actual selected items or, if the cart is empty, the current options.
+Provider context transmits only persistent meal restrictions rather than
+previous transient action/ordinal fields. The model cannot revive a stale
+recommendation by emitting its number in a factual reply.

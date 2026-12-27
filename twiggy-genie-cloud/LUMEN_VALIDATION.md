@@ -1,0 +1,8 @@
+# GENIE Lumen — visible food, direct onboarding, traceable recommendations
+
+This incremental frontend release preserves Zenith's MCP server, commerce guardrails, authentication, catalogue, India map and existing ordering profiles. No backend code, existing data or README/architecture docs are modified.
+- All 58 existing illustrative food images are shipped under a fresh same-origin asset path; the old asset directory remains intact. Coordinated script/stylesheet version tags prevent stale old/new photo-function mismatches. The original production issue was observed in user screenshots but was not independently reproduced on their private Codespace.
+- Every zone selection scrolls to and focuses the existing ordering-profile heading, respects reduced motion and does not change diet, allergies, budget, cart or profile automatically.
+- Recommendations show food illustrations, directly calculated lowest-price/quickest-ETA/highest-listed-rating labels, a source-menu link, and successful tool names from the actual response. No restaurant photos or fake customer reviews are claimed.
+- Tested: 58 HTTP asset responses with WebP MIME and exact bytes, 3,000 consistent catalogue mappings, all 35 zone scroll actions across six cities, guest profile consent and restored session, three workspaces and full menus, closed-restaurant guard, authenticated cart and selection, explicit simulated checkout, address actions and group links.
+- Reproduce with `python -m scripts.visual_regression`. This uses an isolated local service and temporary DB with no live provider calls. Node DOM checks are not visual Chromium certification. Confirm actual rendering in the real Codespaces browser after hard refresh.

@@ -4,7 +4,7 @@ from pathlib import Path
 import httpx,uvicorn
 ROOT=Path(__file__).resolve().parents[1]
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument("--llm",action="store_true");parser.add_argument("--no-browser",action="store_true");parser.add_argument("--port",type=int,default=8000);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument("--llm",action="store_true");parser.add_argument("--no-browser",action="store_true");parser.add_argument("--port",type=int,default=8000);parser.add_argument("--host",choices=["127.0.0.1","0.0.0.0"],default="0.0.0.0" if os.getenv("CODESPACES")=="true" else "127.0.0.1");args=parser.parse_args()
     os.chdir(ROOT)
     if args.llm:
         model=os.getenv("GENIE_MODEL") or input("Your available OpenAI-compatible model ID: ").strip()
@@ -20,7 +20,7 @@ def main():
             listener.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
         elif os.name!="nt":
             listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-        listener.bind(("127.0.0.1",args.port))
+        listener.bind((args.host,args.port))
     except OSError as exc:
         listener.close()
         raise SystemExit(f"Could not bind local port {args.port}: {exc}. Try --port 8001.") from exc
@@ -36,8 +36,9 @@ def main():
                 time.sleep(.5)
         threading.Thread(target=open_when_ready,daemon=True).start()
     print("Twiggy Genie:",base,"(simulated commerce only; Ctrl+C stops server)")
+    if args.host=="0.0.0.0":print("Codespace: forward the chosen port privately. Do not make the preview public.")
     try:
-        uvicorn.Server(uvicorn.Config("twiggy.main:app",host="127.0.0.1",port=args.port,workers=1)).run(sockets=[listener])
+        uvicorn.Server(uvicorn.Config("twiggy.main:app",host=args.host,port=args.port,workers=1)).run(sockets=[listener])
     finally:
         listener.close()
 if __name__=="__main__":main()

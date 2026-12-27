@@ -1,0 +1,71 @@
+/* Contrast is scoped by surface. Midnight keeps ivory commerce cards intentionally:
+   no blanket heading or card inversion; the dark canvas never changes card text. */
+html[data-hub-appearance=dark]{color-scheme:light;--hub-paper:#fffaf0;--hub-text:#17232d;--hub-line:#ded2bd;background:#101d29}
+html[data-hub-appearance=dark] body{background:#101d29;color:#17232d}
+html[data-hub-appearance=dark] .shell{background:#101d29}
+html[data-hub-appearance=dark] .crown-preferences{background:#182b39;border:1px solid #415464;border-radius:14px;padding:10px}
+html[data-hub-appearance=dark] .crown-preferences :is(.trinity-profile-pill,.trinity-profile .ghost,#browse-jump,.welcome-actions .ghost:not(#new-meal)){background:#253a49!important;border-color:#718390!important;color:#fff6e5!important}
+html[data-hub-appearance=dark] .crown-preferences .trinity-profile-pill :is(b,span){color:#fff6e5!important}
+html[data-hub-appearance=dark] .crown-section-heading :is(h2,button),html[data-hub-appearance=dark] .crown-near-status,html[data-hub-appearance=dark] .screen>.pagehead :is(h1,p){color:#f8eed9!important}
+html[data-hub-appearance=dark] .crown-nearby .crown-dish{background:#fffdf7;color:#17232d}
+html[data-hub-appearance=dark] .shell .crown-dish h3,html[data-hub-appearance=dark] .shell .crown-dish-meta strong{color:#17232d}
+html[data-hub-appearance=dark] .hub-near-button{background:#ffdb87;color:#302108}
+/* Stable readable pairs for catalogue, data and cards in both modes. */
+.trinity-heading h2,.market-heading h2,.market-card h3,.market-card strong,.option-card strong,.trinity-restaurant h3,.trinity-menu-item strong,.table-area .sectiontitle h2,.crown-dish h3{color:#13232d!important}
+.trinity-restaurant p,.trinity-restaurant small,.market-card p,.market-card small,.option-card small,.table-area .sectiontitle p,.crown-near-status{color:#4d5a60}
+.trinity-restaurant .trinity-menu-cta,.genie-menu-source,.trinity-back{color:#805000!important}
+.option-card,.market-card,.trinity-restaurant,.trinity-menu-page,.table-area,.command-dock,.recommendations{background:#fffdf7;color:#13232d;border-color:#d5cbb9}
+.option-card>span,.option-card>div:not([class]),.option-card .genie-match-proof summary{color:#263944}
+.option-card>button:not(.hub-heart):not(.genie-menu-source){background:#ffbd4b!important;color:#14202b!important;border:1px solid #c78b20!important;font-weight:750}
+.option-card .hub-heart{justify-self:end;width:42px;max-width:42px;min-width:42px;padding:0;background:#fff3e2!important;color:#8b2f3a!important}
+.option-card .hub-heart[aria-pressed=true]{background:#ffded7!important;color:#a8273d!important}
+.market-card :is(.ghost,.hub-heart),.table-area .ghost{color:#182732}
+.crown-preferences .trinity-profile-pill{color:#13232d!important}
+.crown-preferences .welcome-actions .ghost:not(#new-meal){color:#13232d}
+.trinity-restaurant .trinity-rating,.trinity-restaurant .rating{color:#155b3b}
+.trinity-restaurant .trinity-open,.trinity-restaurant .trinity-image-label,.trinity-restaurant .trinity-restaurant-pic :is(span,small){color:#fff!important}
+#home .welcome{min-height:clamp(130px,18vw,205px)!important}
+#home .welcome h1{margin:0 0 8px!important;color:#fff!important}
+.crown-hero-caption{color:#e9e1d3;margin:7px 0 0;font-size:clamp(12px,1.3vw,16px)}
+#home[data-experience=genie] .command-dock{scroll-margin-top:100px}
+#home[data-experience=genie] #chatlog{min-height:150px;max-height:52vh;overscroll-behavior:contain}
+#home[data-experience=genie] #live-composer.genie-bottom-composer{position:fixed;z-index:90;bottom:calc(var(--genie-cart-height,0px) + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(940px,calc(100vw - 24px));max-width:none;margin:0;padding:10px 12px 9px;background:#fffaf0;border:1px solid #d1b985;border-radius:19px 19px 0 0;color:#17232d;box-shadow:0 -10px 42px #0b172232}
+#live-composer.genie-bottom-composer .composer{display:flex;align-items:center;gap:7px;width:100%;max-width:none;margin:0;padding:5px;background:#fff;border:1px solid #b8a67f;border-radius:13px;box-shadow:none}
+#live-composer.genie-bottom-composer #message{background:transparent;color:#13232d;min-height:44px;min-width:0;flex:1;font-size:16px}
+#live-composer.genie-bottom-composer #message::placeholder{color:#52616a;opacity:1}
+#live-composer.genie-bottom-composer #voice{flex:none;min-width:44px;width:auto;padding:8px;color:#17232d;background:#f5ead2;box-shadow:none;border:1px solid #ccb88b}
+#live-composer.genie-bottom-composer #voice.voice-listening{background:#98313e;color:#fff}
+#live-composer.genie-bottom-composer #send{flex:none;min-width:62px;font-weight:750}
+#live-composer.genie-bottom-composer .composer-feedback{margin:4px 0;padding:3px 6px;color:#3b505b;background:transparent;border:0;font-size:12px;min-height:0;line-height:1.35}
+#live-composer.genie-bottom-composer .genie-language-bar{color:#374a54;gap:6px 12px;margin:3px 0;font-size:12px}
+#live-composer.genie-bottom-composer .genie-language-bar select{background:#fff;color:#15232a;border:1px solid #a8a7a0}
+#live-composer.genie-bottom-composer .confirmation-note{color:#40545f}
+#live-composer.genie-bottom-composer .suggestions{gap:5px;margin:3px 0 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+#live-composer.genie-bottom-composer .suggestions button{flex:none;white-space:nowrap;color:#21353f;background:#fff6e4;border:1px solid #cbb78e;font-size:11px;padding:4px 8px}
+#home[data-experience=genie]{padding-bottom:calc(var(--genie-composer-height,180px) + var(--genie-cart-height,0px) + 24px)!important}
+#home[data-experience=genie] :is(.nova-grid,.crown-nearby,#recommendations){scroll-margin-bottom:calc(var(--genie-composer-height,180px) + var(--genie-cart-height,0px) + 12px)}
+#home.hidden #live-composer{display:none!important}
+.hub-assistant{width:64px;height:64px;display:grid;place-items:center;touch-action:none;cursor:grab;isolation:isolate;border:2px solid #ffdf93;box-shadow:0 7px 24px #07101b80,0 0 0 5px #ffba4b24;background:radial-gradient(circle at 26% 20%,#fff1bd 0%,#ffc452 45%,#d38b20 100%);transition:box-shadow .18s,transform .18s}
+.hub-assistant:hover,.hub-assistant:focus-visible{box-shadow:0 8px 28px #07101b80,0 0 0 6px #ffcf6366}
+.hub-assistant.is-dragging{cursor:grabbing;transition:none;transform:scale(1.06)}
+.hub-assistant .hub-robot-face{width:36px;height:29px;border-radius:12px;background:linear-gradient(160deg,#253c4f,#0c1824);border:2px solid #fff0ce}
+.hub-assistant .hub-robot-face::before{left:6px;top:8px;background:#ffe6a1;box-shadow:14px 0 #ffe6a1}
+.hub-assistant .hub-robot-face::after{left:13px;top:-10px;background:#142735;border:1px solid #ffdd81}
+.hub-assistant .hub-drag-hint{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;white-space:nowrap;padding:3px 7px;border-radius:6px;background:#142735;color:#fff;opacity:0;pointer-events:none}
+.hub-assistant:focus-visible .hub-drag-hint,.hub-assistant:hover .hub-drag-hint{opacity:1}
+.hub-scope-panel{border:1px solid #c4a56a;border-radius:20px;max-height:min(440px,calc(100dvh - 100px));box-shadow:0 16px 45px #0b17224d}
+.hub-scope-panel header{background:#101f2e;border-bottom:2px solid #ffbb45;color:#fff}
+.hub-scope-panel .hub-scope-results{color:#17232d}
+#handsfree-toggle.hub-listening{background:#126b68!important;color:#fff!important;border-color:#0b524e!important}
+@media(max-width:760px){
+ #home[data-experience=genie] #live-composer.genie-bottom-composer{width:calc(100vw - 12px);padding:7px 8px}
+ #live-composer.genie-bottom-composer .composer{gap:4px}
+ #live-composer.genie-bottom-composer #voice{min-width:39px;padding:6px}
+ #live-composer.genie-bottom-composer #send{min-width:47px;padding:7px}
+ #live-composer.genie-bottom-composer .genie-language-bar{gap:4px 7px;font-size:10px}
+ #home[data-experience=genie] .command-dock{scroll-margin-top:142px}
+ .hub-assistant{width:56px;height:56px}
+}
+@media(prefers-reduced-motion:reduce){.hub-assistant{transition:none}}
+/* Leave an accessible viewport for the last message even on small laptop screens. */
+#home[data-experience=genie] #chatlog{min-height:120px;max-height:clamp(120px,calc(100dvh - var(--genie-composer-height,180px) - var(--genie-cart-height,0px) - 150px),52vh)}

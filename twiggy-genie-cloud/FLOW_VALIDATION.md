@@ -1,0 +1,5 @@
+# Genie Flow
+
+UI-only update over the Clarity baseline. The original cart, payment, confirmation, order receipt, voice and favourites controls remain connected to the same application; there are no new backend or credential dependencies. The full cart lives in a closeable nonmodal drawer. A new search reveals the actual results after rendering; retained results stay in place after additions. Explicit marketplace search and restaurant Enter searches reveal their result counts. Language, speaking and prompt shortcuts are moved to the compact composer's overflow control. Payment remains simulated.
+
+Verification: isolated real HTTP/MCP DOM regression exercised cart toggling, compact settings, search reveal, existing checkout and receipt. Existing HTTP and DOM visual regression exercised image delivery and core journeys. Chromium launcher was present but the browser executable was missing, so actual desktop/mobile pixel certification is outstanding. Optional real browser test: python -m scripts.flow_browser (requires an installed Playwright Chromium). No API key is needed for these tests.

@@ -1,0 +1,9 @@
+# ORBIT Continuity refinement
+- Intro pause: 3.2 to 2.7 seconds. Earth flight: 5.3 to 4.75 seconds. City approach: 1.7 to 1.51 seconds. Reduced motion remains supported.
+- Native 8K Earth source textures retained. Added genuine 4096 x 2048 resampled map texture tier and mipmap filtering, greater adaptive canvas resolution and moderately brighter night geography. Rendering resolution adjusts to device performance. No claim of native 8K display or guaranteed frame rate.
+- Larger individually generated city illustrations replace the earlier split-panel scenes; separate lightweight city thumbnails. These are illustrative, not verified drone footage or live imagery.
+- In integrated mode, area selection opens the real app directly; the duplicate standalone catalogue portal remains available only when opening the separate prototype. A short transition and supported cross-document View Transitions carry the selected city into the existing workspace. Same-origin navigation remains functional where the browser doesn't support View Transitions.
+- Destination is cosmetic until the existing authenticated profile is reviewed and saved. The area coordinates are approximate challenge catalogue zone centres, not a confirmed delivery address. Existing authorization, diet, allergens, budget, order and cart safety logic remains unchanged. Existing saved cart is not cleared automatically. Profile changes require user action and the existing additional confirmation if cart is nonempty.
+- Theme integration uses additive CSS/JS in web/assets/orbit/. No replacement of the existing main application, backend or database.
+- Installation uses previous-file hash checks, backup and safe rollback. No external connections or dependency installs.
+- Browser visual sharpness and performance remain to be verified on the actual device; source and DOM-handler tests do not certify pixel output.

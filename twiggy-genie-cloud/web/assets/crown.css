@@ -1,0 +1,127 @@
+/* Crown editorial commerce shell — navy, cream, amber. */
+:root{--crown-navy:#0b1722;--crown-gold:#ffb52e;--crown-paper:#fffaf1;--crown-ink:#111c27}
+body{background:var(--crown-paper);color:var(--crown-ink);padding-bottom:100px}
+.topbar{background:var(--crown-navy);border:0;color:#fff;box-shadow:0 3px 18px #09131c28}
+.topbar .brand,.topbar .navbtn,.topbar #location,.topbar #profile-open,.topbar #logout{color:#fff}
+.topbar .brandaccent{color:var(--crown-gold)}.topbar .brandmark{background:var(--crown-gold);color:var(--crown-navy)}
+.topbar .navbtn.active{background:#ffffff12;color:var(--crown-gold);box-shadow:inset 0 -3px var(--crown-gold)}
+.topbar #atlas-cart{background:var(--crown-gold);color:var(--crown-navy);border:0;font-weight:800}
+.topbar #location{max-width:230px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.primary{background:var(--crown-gold)!important;color:#101820!important;border-color:#e5a01b!important;font-weight:750}.primary:hover:not(:disabled){background:#ffc650!important}
+#home .welcome{position:relative;display:block;min-height:275px;padding:clamp(20px,3vw,42px);border-radius:22px;overflow:hidden;margin:0 0 12px;color:white;background:linear-gradient(90deg,#091722 0%,#091722 35%,#091722e8 46%,#09172200 78%),url('/assets/orbit/market/food/hyderabadi-chicken-biryani.webp') right 42%/57% auto no-repeat,#091722}
+.crown-hero-copy{max-width:68%;position:relative;z-index:1}.crown-hero-copy .crown-greeting{font-size:clamp(15px,1.6vw,22px);color:#ffc446;font-weight:750;margin:0 0 8px}
+#home .welcome h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(37px,5vw,76px);letter-spacing:-.055em;font-weight:700;line-height:.98;color:#fff;margin:0 0 17px}
+#home .welcome h1 em{color:var(--crown-gold);font-weight:500}
+#home .welcome .dock-input{background:none!important;border:0!important;margin:0;padding:0;min-width:0}
+#home .welcome .composer{background:#fffdf7;border:0;border-radius:14px;box-shadow:0 8px 24px #0004;max-width:620px;padding:5px;display:flex;gap:7px}
+#home .welcome .composer input{color:#101820;background:transparent;font-size:17px;min-width:0}
+#home .welcome #voice{color:#101820;background:#fff7e7;border:1px solid #ded8cb}
+#home .welcome #send{min-width:80px}
+#home .welcome .composer-feedback{color:#d5dce0;background:none;padding:6px 0;font-size:12px;min-height:20px}
+#home .welcome .genie-language-bar{color:#e6e5df;gap:13px;flex-wrap:wrap}
+#home .welcome .genie-language-bar select{background:#172735;color:#fff;border:1px solid #ffffff33}
+#home .welcome .suggestions button{background:#ffffff12;color:#fff;border:1px solid #ffffff35}
+#home .welcome .confirmation-note{color:#d2d9dc}
+.trinity-profile{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:9px 0 13px!important}
+.trinity-profile-pill,.trinity-profile .ghost{background:#fffdf7!important;color:#13212b!important;border:1px solid #cec7b8!important;border-radius:100px!important}
+.trinity-profile .welcome-actions{margin-left:auto;display:flex;gap:6px}
+.trinity-nav{background:#fffdf7!important;border:1px solid #e1d9ca!important;box-shadow:none!important;gap:8px!important;padding:7px!important;border-radius:16px!important;margin:12px 0!important}
+.trinity-tab{background:#f6f0e4!important;color:#15232e!important;min-height:60px!important;border-radius:11px!important}
+.trinity-tab.active{background:#101e2a!important;color:#ffd377!important}.trinity-tab small{color:inherit!important;opacity:.8}
+.crown-nearby{margin:18px 0 24px}.crown-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.crown-section-heading h2{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.04em;margin:0}.crown-near-status{font-size:12px;color:#656660;margin:5px 0 10px}.crown-near-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.crown-dish{background:#fffdf7;border:1px solid #ded6c9;border-radius:15px;overflow:hidden;min-width:0;transition:transform .18s,box-shadow .18s}.crown-dish:hover{transform:translateY(-3px);box-shadow:0 9px 20px #10182016}
+.crown-dish-photo{display:block;width:100%;aspect-ratio:16/8.5;object-fit:cover;background:#dfd6c4}
+.crown-dish-body{padding:9px 11px 12px}.crown-dish h3{font-size:17px;line-height:1.2;letter-spacing:-.02em;margin:0 0 4px}.crown-dish small{color:#69716d}.crown-dish-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:7px;font-size:12px}.crown-dish-meta strong{font-size:17px}.crown-dish-meta .primary{font-size:12px;padding:7px 11px;margin-left:auto}
+.crown-cartbar{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px max(16px,calc((100vw - 1400px)/2));background:#0b1722;color:#fff;z-index:80;box-shadow:0 -5px 24px #09131c25}
+.crown-cart-summary{display:flex;align-items:center;min-width:0;gap:12px;flex:1}.crown-cart-summary strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.crown-cart-summary small{color:#f8d78f}.crown-cart-summary>div:last-child{min-width:0}.crown-cart-thumb{width:64px;height:50px;border-radius:9px;overflow:hidden;flex-shrink:0}.crown-thumb-image{width:100%;height:100%;object-fit:cover}.crown-cart-left{white-space:nowrap;color:#fff2d5}.crown-cartbar .primary{white-space:nowrap}
+.crown-dialog{max-width:min(92vw,520px);width:100%;border:0;border-radius:20px;background:#fffdf7;color:#101820;padding:24px;box-shadow:0 20px 80px #0005}.crown-dialog::backdrop{background:#06131c99;backdrop-filter:blur(5px)}.crown-dialog-head{display:flex;align-items:center;justify-content:space-between}.crown-dialog h2{margin:0;font-size:25px;letter-spacing:-.04em}.crown-dialog form,.crown-saved,.crown-pay-grid{display:grid;gap:10px}.crown-dialog label{display:grid;gap:4px;font-weight:700;font-size:13px}.crown-dialog input,.crown-dialog select,.crown-dialog textarea{font:inherit;border:1px solid #c9c4b6;border-radius:9px;padding:10px;background:white;color:#101820;width:100%}.crown-dialog p{font-size:13px;color:#4d5a60}.crown-dialog button{text-align:left}.crown-pay-grid{grid-template-columns:1fr 1fr}.crown-saved:not(:empty){margin-bottom:14px}.crown-saved button{white-space:normal}
+#preferences .atlas-account{border-radius:20px;background:#fffdf7;border-color:#ded6c9}#preferences .atlas-account-top{background:#0b1722;color:#fff;border-radius:14px;padding:20px}#preferences .atlas-avatar{background:#ffb52e;color:#0b1722}#preferences .atlas-account-top p{color:#d5dce2}
+@media(max-width:900px){.crown-near-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.crown-hero-copy{max-width:80%}#home .welcome{background-size:auto,70% auto,auto}}
+@media(max-width:560px){#home .welcome{padding:18px;min-height:250px;background-image:linear-gradient(90deg,#091722ee,#091722b8),url('/assets/orbit/market/food/hyderabadi-chicken-biryani.webp');background-size:cover,cover}.crown-hero-copy{max-width:100%}#home .welcome .composer input{font-size:15px}#home .welcome #send{min-width:53px}.crown-near-grid{gap:8px}.crown-dish h3{font-size:14px}.crown-cartbar{gap:8px;padding:8px 10px}.crown-cart-left,.crown-cart-thumb{display:none}.crown-cart-summary strong{font-size:12px}.crown-cartbar .primary{font-size:12px;padding:10px}.trinity-tab{padding:8px!important}.trinity-tab strong{font-size:13px!important}.topbar #location{max-width:130px}}
+@media(prefers-reduced-motion:reduce){.crown-dish{transition:none}}
+
+.crown-payment-panel{background:#fffdf7;border:1px solid #e3d8c7;border-radius:17px;margin:12px 0;padding:18px;scroll-margin-top:100px}.crown-payment-panel h2{margin:0;font-size:25px}.crown-payment-panel .crown-pay-grid{display:flex;flex-wrap:wrap;gap:10px}.crown-payment-panel .crown-pay-grid button{background:#fff5dc;border:1px solid #e4b85c}.crown-payment-panel p{color:#56616a;font-size:13px}
+
+/* Signature — the reference's navy, warm ivory, brushed amber and food-first visual hierarchy.
+   Tab row stays between the topbar and the greeting. Existing semantic safety colors remain. */
+:root{--crown-navy:#0b1722;--crown-gold:#ffb52e;--crown-paper:#fffbf2;--crown-ink:#111a21;--crown-border:#dfd7c7;--crown-muted:#6b6861;--ink:var(--crown-ink);--sub:var(--crown-muted);--paper:var(--crown-paper);--line:var(--crown-border);--orange:var(--crown-gold);--orange-light:#fff0ce;--atlas-ink:var(--crown-ink);--atlas-paper:var(--crown-paper);--atlas-accent:var(--crown-gold)}
+body{background:var(--crown-paper)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b47705;outline-offset:3px}
+.topbar{min-height:56px;height:auto;padding:9px clamp(14px,2vw,32px);gap:16px;background:#0b1620}
+.topbar .brand{font-size:25px;letter-spacing:-1.4px}.topbar .brandmark{width:33px;height:33px;border-radius:9px;transform:none;background:linear-gradient(135deg,#ffd86e,#ffa923);box-shadow:0 2px 8px #f7aa3220}
+.topbar .navbtn{font-size:13px;padding:8px 10px}.topbar .navbtn:hover{background:#ffffff15;color:#fff4d6}.topbar .navbtn.active{background:transparent;color:#ffca57;box-shadow:inset 0 -3px #ffb52e}
+.topbar #location{background:transparent;border:1px solid #ffffff30;padding:7px 10px;border-radius:9px;color:#fff}.topbar #profile-open,.topbar #logout{background:transparent;border-color:#ffffff32;color:#fff}.topbar #profile-open:hover,.topbar #logout:hover{background:#ffffff18}
+.topbar .connection{color:#b9c6c9}.topbar #atlas-cart-count{background:#101e2a;color:#ffd47c}
+.screen{padding:12px clamp(12px,2.15vw,30px) 34px}
+#home .trinity-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#0b1722!important;color:#fff;border:1px solid #18303c!important;border-radius:12px!important;padding:4px!important;margin:0 0 9px!important;gap:4px!important;box-shadow:none!important;scroll-margin-top:85px}
+#home .trinity-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px!important;padding:7px 9px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#e1e7e8!important;box-shadow:none!important;text-align:left}
+#home .trinity-tab.active{color:#ffcb60!important;background:#192835!important}
+#home .trinity-tab.active:after{content:"";position:absolute;bottom:0;left:18%;right:18%;height:3px;background:#ffb52e;border-radius:4px}
+#home .trinity-tab:hover{background:#1b2a35!important}
+#home .trinity-tab .tn-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;background:#ffffff10;color:inherit;border:0;font-size:18px}
+#home .trinity-tab strong{font-size:14px;letter-spacing:-.015em;display:block;color:inherit;line-height:1.2}
+#home .trinity-tab small{display:block;color:#c7cdd1!important;opacity:1;font-size:10px;font-weight:500;line-height:1.3}
+#home .trinity-tab.active small{color:#f8daa1!important}
+#home .welcome{--city-art:url('/assets/orbit/assets/city-hyderabad.jpg');position:relative;isolation:isolate;min-height:226px;overflow:hidden;display:block;background:#091722!important;border-radius:16px;margin:0 0 10px;padding:clamp(20px,2.7vw,37px);color:#fff}
+#home .welcome[data-crown-city="bengaluru"]{--city-art:url('/assets/orbit/assets/city-bengaluru.jpg')}
+#home .welcome[data-crown-city="chennai"]{--city-art:url('/assets/orbit/assets/city-chennai.jpg')}
+#home .welcome[data-crown-city="delhi"]{--city-art:url('/assets/orbit/assets/city-delhi.jpg')}
+#home .welcome[data-crown-city="mumbai"]{--city-art:url('/assets/orbit/assets/city-mumbai.jpg')}
+#home .welcome[data-crown-city="pune"]{--city-art:url('/assets/orbit/assets/city-pune.jpg')}
+#home .welcome::before{content:"";position:absolute;z-index:-2;inset:0 22% 0 34%;background:linear-gradient(90deg,#091722 0%,#09172220 30%,#09172215 62%,#091722 100%),linear-gradient(0deg,#091722d0,#09172205 45%,#09172230),var(--city-art) center 57%/cover no-repeat;opacity:.78;pointer-events:none}
+#home .welcome::after{content:"";position:absolute;z-index:-1;inset:0 0 0 61%;background:linear-gradient(90deg,#091722 0%,#09172200 24%,#09172200 88%,#09172228),url('/assets/orbit/market/food/veg-dum-biryani.webp') center 47%/cover no-repeat;pointer-events:none}
+#home .welcome .crown-hero-copy{max-width:57%;position:relative;z-index:1}
+#home .welcome .crown-greeting{margin:0 0 7px;color:#ffbd3f;font-size:clamp(16px,1.7vw,22px)!important;font-weight:750;letter-spacing:-.018em}
+#home .welcome h1{font-size:clamp(37px,4.5vw,65px);line-height:1.02;letter-spacing:-.053em;margin:0 0 15px;font-weight:700}
+#home .welcome h1 em{color:#ffb52e;font-style:italic}
+#home .welcome .composer{max-width:590px;background:#fffaf0;border:1px solid #fffdf8;border-radius:13px;padding:4px;gap:4px;box-shadow:0 4px 15px #0002}
+#home .welcome .composer input{font-weight:500;font-size:16px;padding:10px 12px;color:#111a21}
+#home .welcome .composer input::placeholder{color:#666763}
+#home .welcome #voice{width:auto;min-width:48px;height:42px;padding:0 7px;border:0;background:transparent;color:#101820;box-shadow:none}
+#home .welcome #voice.voice-listening{background:#a42d36;color:#fff}
+#home .welcome #send{min-width:68px;height:42px;padding-inline:9px;border-radius:9px;font-size:13px}
+#home .welcome .composer-feedback{font-size:11px;color:#dce2e5;padding:4px 0;min-height:18px}
+#home .welcome .genie-language-bar{margin-top:4px;gap:5px 10px;color:#e5e8e7;font-size:11px}
+#home .welcome .genie-language-bar select{background:#192b39;border-color:#64717b;color:#fff}
+#home .welcome .confirmation-note{color:#f0dcba}
+#home .welcome .suggestions{margin-top:5px;gap:4px}#home .welcome .suggestions button{font-size:10px;padding:4px 7px;color:#eae7de;background:#ffffff0d;border-color:#ffffff28}
+.crown-preferences{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.crown-preferences .trinity-profile{flex:1;min-width:0;margin:0!important;padding:0!important;gap:8px}
+.crown-preferences .trinity-profile-pill,.crown-preferences .trinity-profile .ghost{background:transparent!important;color:#101a23!important;border:1px solid #d2cbbd!important;border-radius:11px!important;padding:7px 11px!important;min-height:36px;font-size:12px;font-weight:650}
+.crown-preferences .trinity-profile-pill b{color:#172430}
+.crown-preferences .welcome-actions{display:flex;flex-wrap:wrap;gap:7px;margin-left:auto}
+.crown-preferences #new-meal{background:linear-gradient(135deg,#ffd06b,#ffb52e);border:1px solid #edac3b;color:#141a1d;font-weight:780;border-radius:10px}
+.crown-preferences #browse-jump{background:transparent;border-color:#d2cbbd}
+.crown-nearby{margin:8px 0 20px}.crown-section-heading h2{font-size:clamp(23px,2.6vw,34px);font-weight:800;color:#101820;letter-spacing:-.055em}
+.crown-section-heading button{border:0;background:transparent;color:#121b22;font-weight:750;padding-right:0}
+.crown-near-status{color:#736b60;font-size:11px;margin:3px 0 8px}
+.crown-near-grid{gap:10px}
+.crown-dish{background:#fffdf8;border:1px solid #ddd4c3;border-radius:12px;box-shadow:none}
+.crown-dish-photo{aspect-ratio:2.05;object-position:center 46%}
+.crown-dish-body{padding:7px 10px 10px}
+.crown-dish h3{font-size:clamp(15px,1.6vw,20px);font-weight:800;color:#111a21;letter-spacing:-.035em}
+.crown-dish small{color:#706c62;font-size:11px}
+.crown-dish-meta{gap:6px;margin-top:6px;line-height:1.2}
+.crown-dish-meta strong{font-size:17px;color:#111a21}
+.crown-diet{border:1px solid currentColor;border-radius:4px;padding:2px 4px;font-size:9px;font-weight:700}
+.crown-diet:empty{display:none}.crown-diet[data-diet="veg"]{color:#17643e}.crown-diet[data-diet="egg"]{color:#835e09}.crown-diet[data-diet="nonveg"]{color:#a43831}
+.primary{background:linear-gradient(135deg,#ffca60,#ffb32b)!important;color:#111a21!important;border-color:#edac3b!important;box-shadow:none}
+.primary:hover:not(:disabled){background:#ffca60!important}
+.crown-cartbar{background:#0b1722;padding-block:9px;border-top:1px solid #203240}
+.crown-cart-thumb{height:47px;border:1px solid #ffd47d50}
+.crown-cartbar .primary{border-radius:11px;min-height:42px}
+.crown-cart-summary small{color:#ffffff}.crown-cart-left{border-left:1px solid #ffffff35;padding-left:16px}
+.ghost{border-color:#d9d1c1;background:#fffdf7;color:#18242d}.ghost:hover{background:#fff0ce;border-color:#c69943}
+.command-dock,.table-area,.market,.atlas-studio,.atlas-account,.trinity-restaurants,.trinity-menu-page,.option-card,.market-card,.panel{background:#fffdf7;border-color:#ded6c7;color:#17222a;box-shadow:0 3px 12px #382e1c08}
+.atlas-studio>summary,.trinity-heading h2,.market h2,.table-area .sectiontitle h2{color:#101e29}
+.genie-orb{background:radial-gradient(circle at 30% 25%,#ffe5a0,#ffb52e 50%,#b6790e 100%);box-shadow:0 0 0 4px #fff1cd}
+.stage-top{background:#0b1722;color:#fff;border-color:#203440}.studio-tabs{background:#192b39;border-color:#2c414d}.studio-tabs button{color:#e5e7e7}.studio-tabs button.selected{background:#ffb52e;color:#111a21}
+.trinity-scope button[aria-pressed=true],.trinity-add{background:#ffb52e;color:#101e29}
+.trinity-menu-cover{background:#0b1722}.trinity-menu-cover:after{background:linear-gradient(90deg,#0b1722f5 8%,#0b1722c9 44%,#0b172225 100%)}
+.trinity-restaurant-pic{background:#0b1722}.trinity-menu-cta,.trinity-back,.trinity-heading small{color:#845300}
+.atlas-filters,.market-filter select,.market-filter input,.atlas-pay select{background:#fffcf3;border-color:#d9d1c1;color:#1b2832}
+.crown-dialog,.crown-payment-panel{background:#fffaf0;border-color:#dccfb8;color:#111a21}
+.crown-payment-panel .crown-pay-grid button{background:#fff0ce;border-color:#e3b450;color:#171d22}
+#preferences .atlas-account-top{background:#0b1722;color:#fff}.atlas-account-top .atlas-avatar{background:#ffb52e;color:#101820}
+@media(max-width:900px){#home .welcome .crown-hero-copy{max-width:70%}#home .welcome::before{inset:0 15% 0 34%;opacity:.50}#home .welcome::after{inset:0 0 0 64%;opacity:.85}.crown-near-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.topbar{padding:8px 10px;gap:5px;flex-wrap:wrap}.topbar .brand{font-size:18px;letter-spacing:-.8px}.topbar .brandmark{width:27px;height:27px;font-size:20px}.topbar #location{max-width:106px;font-size:10px;padding:6px 7px}.topbar .navbtn{font-size:11px;padding:6px 8px}.topbar #profile-open{font-size:10px;padding:6px 7px}.screen{padding:9px 10px 100px}#home .trinity-nav{gap:3px!important;padding:3px!important;margin-bottom:7px!important}#home .trinity-tab{min-height:47px!important;gap:4px;padding:6px 4px!important;justify-content:center;flex-direction:row;align-items:center}#home .trinity-tab strong{font-size:11px}#home .trinity-tab small{display:none}#home .trinity-tab .tn-icon{width:21px;height:24px;font-size:15px}#home .welcome{min-height:0;padding:17px 13px;border-radius:13px}#home .welcome .crown-hero-copy{max-width:100%}#home .welcome::before{inset:0;opacity:.18}#home .welcome::after{inset:0 0 0 50%;opacity:.22}#home .welcome h1{font-size:39px;text-shadow:0 2px 6px #0006}#home .welcome .composer input{font-size:15px;padding:9px 7px}#home .welcome #voice{min-width:39px;padding:0 4px}#home .welcome #send{min-width:54px}#home .welcome .genie-language-bar{font-size:10px;gap:5px 9px}#home .welcome .confirmation-note{font-size:10px}.crown-preferences{gap:6px;margin-bottom:10px}.crown-preferences .trinity-profile{flex-basis:100%;gap:5px}.crown-preferences .trinity-profile-pill,.crown-preferences .trinity-profile .ghost{padding:6px 8px!important;font-size:10px;min-height:29px}.crown-preferences .welcome-actions{margin-left:auto}.crown-near-grid{gap:7px}.crown-dish-photo{aspect-ratio:1.65}.crown-dish h3{font-size:14px}.crown-dish-body{padding:6px 7px}.crown-dish-meta{font-size:10px;gap:4px}.crown-dish-meta strong{font-size:14px}.crown-dish-meta .primary{font-size:11px;padding:6px 9px}.crown-cartbar .primary{min-height:40px}.crown-cart-left{display:none}}

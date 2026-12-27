@@ -63,3 +63,16 @@ class GroupTests(unittest.TestCase):
         self.c.set_profile(self.friend,Profile(city="Bengaluru",diet="veg",allergens=["peanut"],budget=5000))
         self.code("GROUP_CONSTRAINT",self.c.place,self.host,preview.confirmation_id)
         self.assertEqual(self.c.orders(self.host),[])
+    def test_member_budget_rechecked_after_import(self):
+        a=self.room();gid=a["group_id"];d=self.g.search(self.friend,gid)[0]
+        self.g.edit(self.friend,gid,d["dish_id"],2)
+        self.g.import_cart(self.host,gid)
+        review=self.c.preview(self.host)
+        self.c.set_profile(self.friend,self.p.model_copy(update={"budget":d["price"]}))
+        self.code("GROUP_BUDGET",self.c.place,self.host,review.confirmation_id)
+        self.c.add(self.host,d["dish_id"],1,"set")
+        self.assertEqual(self.c.preview(self.host).cart.total,d["price"])
+    def test_expired_group_view_closed(self):
+        gid=self.room()["group_id"]
+        self.now+=7201
+        self.assertTrue(self.g.view(self.host,gid)["closed"])

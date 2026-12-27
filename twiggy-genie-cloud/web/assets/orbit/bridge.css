@@ -1,0 +1,54 @@
+.orbit-launch{white-space:nowrap;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.32rem;font-size:12px}.orbit-launch:focus-visible,.orbit-bridge button:focus-visible{outline:2px solid #b25b25;outline-offset:3px}
+.orbit-bridge{margin:12px clamp(12px,3vw,42px);padding:16px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;border-radius:16px;background:linear-gradient(118deg,#10202e,#213840);color:#fff;box-shadow:0 12px 32px #192b3220;border:1px solid #9fc5d650;font-family:inherit}
+.orbit-bridge[hidden]{display:none!important}.orbit-bridge .orbit-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#ffcc9f;margin:0 0 4px;font-weight:700}.orbit-bridge strong{font-size:17px;color:#fff}.orbit-bridge p{color:#e0ecf0;font-size:12px;line-height:1.5;margin:4px 0 0;max-width:750px}.orbit-bridge-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.orbit-bridge .orbit-use,.orbit-bridge .orbit-keep{padding:9px 13px;font-family:inherit;font-size:13px;font-weight:650;cursor:pointer;border-radius:9px}.orbit-bridge .orbit-use{background:#ffd1ac;color:#27211e;border:1px solid #ffd1ac}.orbit-bridge .orbit-keep{background:transparent;color:#e6f4fa;border:1px solid #a6c6d77a}.orbit-bridge button:disabled{opacity:.55;cursor:not-allowed}.orbit-bridge .orbit-link{font-size:12px;color:#ffd1ac;text-decoration:underline;white-space:nowrap}
+.orbit-form-note{background:#edf4f0;border:1px solid #c5dcd1;border-radius:10px;padding:10px 12px;color:#263d36;font-size:12px;line-height:1.4;margin:8px 0}.orbit-form-note[hidden]{display:none!important}
+@media(max-width:660px){.orbit-bridge{padding:13px;margin:9px 12px;gap:11px}.orbit-bridge-actions{width:100%}.orbit-launch{font-size:11px}.orbit-bridge strong{font-size:16px}}
+
+/* Continuity design: the same deep-navy world and warm-metal trim across ORBIT and the real workspace.
+   Main commerce surfaces stay light for readability; all existing controls and IDs remain intact. */
+@view-transition { navigation: auto; }
+html {--orbit-city-image:none;--orbit-blue:#07121f;--orbit-gold:#ffbe92}
+html[data-orbit-city="mumbai"]{--orbit-city-image:url("assets/city-mumbai.jpg")}
+html[data-orbit-city="delhi"]{--orbit-city-image:url("assets/city-delhi.jpg")}
+html[data-orbit-city="bengaluru"]{--orbit-city-image:url("assets/city-bengaluru.jpg")}
+html[data-orbit-city="hyderabad"]{--orbit-city-image:url("assets/city-hyderabad.jpg")}
+html[data-orbit-city="chennai"]{--orbit-city-image:url("assets/city-chennai.jpg")}
+html[data-orbit-city="pune"]{--orbit-city-image:url("assets/city-pune.jpg")}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#e0e7ed 0%,#f1f3f4 520px,#f5f4ef 100%);--paper:#f1f3f4;--white:#fffefa;--ink:#172432;--sub:#566778;--line:#d7dfe5;--orange:#b95032;--shadow:0 16px 46px #14253613}
+body .topbar{background:linear-gradient(115deg,#07131f,#142c40);border-bottom:1px solid #89aec22a;color:#fff;box-shadow:0 4px 32px #08152526}
+body .topbar .brandaccent{color:var(--orbit-gold)}
+body .topbar .brandmark{background:linear-gradient(145deg,#ffe8c9,#ff9b5e 60%,#d66a36);color:#23170e;box-shadow:inset 0 1px 1px #fff9,0 7px 25px #d2814b51}
+body .topbar .navbtn{color:#b9cbd8}
+body .topbar .navbtn.active,body .topbar .navbtn:hover{background:#dce7f21a;color:#fff}
+body .topbar .headright .ghost{border-color:#8aabb54d;color:#e4edf4}
+body .topbar .headright .location,body .topbar .headright .connection{color:#e4edf4}
+body .welcome{isolation:isolate;position:relative;overflow:hidden;align-items:flex-end;min-height:174px;padding:28px clamp(18px,3.1vw,48px);border-radius:24px;margin:3px 0 18px;border:1px solid #9ab9d058;color:#f8f9fb;background:linear-gradient(90deg,#07131fed 0%,#081626c9 42%,#0b1a2b30 100%),var(--orbit-city-image) center 47%/cover no-repeat,#12283b;box-shadow:inset 0 1px 1px #d8eeff37,0 15px 40px #0b20342e}
+body .welcome:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(140deg,#d3eaff13,transparent 24%,transparent 75%,#f9c69b0e)}
+body .welcome h1{color:#fff;letter-spacing:-.05em;text-shadow:0 3px 22px #0004}
+body .welcome h1 span{color:var(--orbit-gold)}
+body .welcome .welcome-kicker{color:#ffcb9c}
+body .welcome p:last-child{color:#d5e0e9}
+body .welcome .ghost{border:1px solid #d0dce36b;color:#fff;background:#0a1828a6}
+body .welcome .ghost:hover{background:#264252}
+body .welcome .primary{background:linear-gradient(135deg,#ffe1bb,#ffad76);color:#22160f;border:1px solid #ffe1bbc0}
+body .command-dock,body .table-area{border:1px solid #c8d6df;box-shadow:inset 0 1px 0 #fff,0 14px 42px #14253612;background:linear-gradient(120deg,#fff,#fbfcfc)}
+body .experience-stage{border:1px solid #6b8ca350;background:#102132;box-shadow:0 14px 40px #14253620}
+body .stage-top{background:#102132}
+body .studio-tabs{background:#20384b;border-color:#63859c55}
+body .studio-tabs button{color:#d1e0e9}
+body .studio-tabs button.selected{background:#ffd1ae;color:#271b13}
+body .genie-orb{background:radial-gradient(circle at 35% 25%,#ffe1bf,#ff9b62 54%,#ad502b);box-shadow:0 5px 20px #e07c3d54}
+body .message.assistant{background:#edf3f7;border-color:#d3dfe8;color:#19374b}
+body .message.user{background:#ffecdd;color:#673a23}
+body .composer{border-color:#a0b7c7}
+body .composer:focus-within{outline:2px solid #d28b5a6b;outline-offset:1px}
+body .suggestions button{background:#f1f5f7;border-color:#d1dfe7;color:#28465a}
+body .orbit-launch{font-size:12px;white-space:nowrap}
+body .orbit-bridge{margin:0 0 18px;padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,#102637ef,#263c4d);box-shadow:inset 0 1px 1px #d1ebff36,0 10px 30px #1425361a}
+body .orbit-bridge p{font-size:12px;max-width:650px}
+body .orbit-bridge-actions .orbit-use{background:linear-gradient(135deg,#ffe2bc,#ffb475);border-color:#f7d1a8}
+body .orbit-bridge-actions .orbit-use:focus-visible{outline:2px solid #fff}
+::view-transition-old(root){animation-duration:.35s}
+::view-transition-new(root){animation-duration:.45s}
+@media(max-width:760px){body .welcome{min-height:152px;padding:21px 16px;align-items:flex-start;background:linear-gradient(90deg,#07131fe8,#081626a3),var(--orbit-city-image) center/cover no-repeat,#12283b}body .welcome-actions{flex-wrap:wrap}body .orbit-launch{font-size:11px}body .orbit-bridge{padding:13px 12px}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}

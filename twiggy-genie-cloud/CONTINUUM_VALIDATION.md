@@ -1,0 +1,8 @@
+# Continuum — persistent numbered search and atomic selections
+- Results retain their original numbers and expiry across successful chat additions, including one atomic MCP batch for up to six distinct option numbers. Known cart adjustments retain the list; external cart/profile changes invalidate it.
+- Every selection rechecks current menu data, saved and request-specific diet/allergen/spice/ETA constraints, aggregate cost, and optimistic cart version. Commerce validates the entire resulting cart in a transaction. No automatic order placement.
+- UI displays the retained list, in-cart counts and unaffordable additions, keeping local sort and page state. Existing illustrations and onboarding are untouched.
+- Exact supported compound forms include "add 2 and 3", "2 and 3", "add options 2, 3 and 4", and "choose 2 & 3". Ambiguous alternatives, duplicate numbers, and out-of-range references do not authorize a batch. This is not a guarantee of universal language comprehension.
+- Measured in isolated local testing: 7 real HTTP/MCP compound journeys including six cities; 2,000 compound parser checks; 25 single-selection real HTTP/MCP journeys; 3,000 single parser checks; 131 unittest suite tests passed; visual regression passed actual asset delivery and DOM-stub interactions. No live provider credentials used and no actual food purchases.
+- The official sample eval was not rerun for this scoped patch. Prior verified strict score was 35/40 (five infeasible catalogue cases were separately disclosed), not 40/40. Pixel-level browser and deployed live model validation remain separate.
+- Upgrade installer validates the previous source versions, backs up edited files and is reversible. Existing database, account keys, README and ARCHITECTURE are not modified.

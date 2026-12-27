@@ -1,3 +1,9 @@
+## Intelligence safety refinement
+Unknown ingredient exclusions now cause explicit refusal and persist as an ordering block until a profile/cart reset. New guard tests cover invalid limits, first-request mild meals and provider failure diagnostics. Provider failures are identified by sanitized status only; no secret or raw response is exposed. 68 backend tests passed. Local strict official evaluation remains 35/40 (separate feasibility-aware 40/40, zero observed violations); real LLM requires an authorized provider.
+
+## Live marketplace upgrade
+In addition to the Genie assistant, the live web app supports catalogue search, price/cuisine/ETA filters, menu viewing, exact-dish MCP cart additions, and assisted ordering. Manual adds are checked against the user profile and retained request constraints in the commerce transaction, and invalidate prior Genie approval. Local fallback recognizes official canonical dish names. The optional LLM is provided via an authorized OpenAI-compatible key/model and remains unverified on a real provider. 64 backend tests passed, including guarded manual selection; actual browser verification is pending.
+
 # Twiggy Genie — Live Cloud Source
 
 **Cloud edition:** deploy via Render (free trial, Singapore, Python, no Docker installation). Run `python -m scripts.fetch_dataset` before local testing. Offline preview source and raw dataset fixtures are deliberately excluded from this public-source edition. The previous architecture notes describe optional offline features available only in the separate local package. The official eval summary is included; regenerate detailed cases with the evaluation script. This Render blueprint is for a temporary demonstration: SQLite on the free ephemeral filesystem resets on spin-down/restart. Durable storage, live LLM and external client verification are pending.
@@ -154,3 +160,198 @@ Local hardening: bounded process-local rate limits for evaluation-token issuance
 Deployment configuration: Dockerfile (not built here), single-worker launcher, explicit public HTTPS origin option. See DEPLOYMENT.md for local and remote acceptance criteria and WALKTHROUGH.md for judge demo. No public repository or deployment has been created yet. Existing private ZIP is not submission-ready on its own.
 
 Stage 8.1 composer hotfix: standalone export now handles Enter, Send and form fallback explicitly, shows startup/response directly below the composer, and tests the exact user prompt in the exported artifact using a DOM stub (₹286 / 23 min). Actual Windows/browser behavior remains unverified.
+
+## Atelier — visual marketplace and conversation repair
+
+The live app now puts the full conversation, request-constraint chips, MCP trace and
+composer together above the catalogue, next to the retained interactive meal studio
+and simulated 3D city. Every open, profile-eligible matching dish is available in
+the REST marketplace (MCP search remains bounded to five matching dishes per
+restaurant, with request allergen filtering before that limit). Browse eight
+cuisines, filter price, time, spice and restaurant rating, sort dish ratings/prices/
+ETAs, inspect detailed records, and compare up to three dishes. All cart mutations
+still go through authenticated MCP and recheck request guards. Create a new meal
+to clear request-specific restrictions while preserving the account profile.
+
+The 12-photo atlas is original generated illustrative food imagery, encoded as a
+437 KiB WebP. It is explicitly illustrative, not a photo of the exact listed
+dish. Official dish and restaurant ratings remain unchanged. No customer reviews
+were supplied by the dataset. A new authenticated feedback endpoint allows a user
+to submit or update a rating/comment for an item in their own **delivered simulated
+order**. Comments are rendered as text, labeled simulation feedback, and are never
+sent to the agent. They are distinct from catalogue ratings. No real delivery,
+payment, actual restaurant review or cross-contact guarantee is represented.
+
+Fix: explicit mild language such as "nothing too spicy" cannot become a spicy
+search, even when the model emits inconsistent constraints. Generic meals are
+not literal catalogue queries. A non-vegetarian request conflicting with a
+vegetarian/Jain/eggetarian profile asks for a profile decision, not an unsafe
+substitution. The model remains optional and cannot bypass checkout guards.
+Codespaces launcher binds the private forwarded port safely with
+`python -m scripts.launch --llm --host 0.0.0.0 --no-browser`; local default stays
+loopback. Use an authorized existing provider key, hidden input, and a private
+forwarded port.
+
+Verification (local model mode, actual HTTP + official MCP SDK):
+- 74/74 backend unit and integration tests, including reported mild request,
+  diet conflict, model response contradiction mock, review ownership and feedback.
+- DOM-contract test with actual authenticated REST/MCP/SSE: catalogue, detail,
+  compare, exact reported request, constraint disclosure, preview and consent;
+  passed. This is **not** a real browser-rendering test.
+- Official 40-intent run: **35/40 strict**, 40/40 separate feasibility-aware,
+  0 observed constraint violations, 3.85 mean tool calls, 522.0 ms mean,
+  $0 model cost in local mode. Full per-intent results in EVAL_RESULTS.json.
+  Five expected outcomes are impossible with the supplied catalogue; data is
+  not modified or invented to make the score appear perfect.
+- Real Chromium visual/mobile rendering remains unverified in this build
+  environment (browser executable is absent). Live Gemini inference and actual
+  private Codespaces preview must be verified in the user's session.
+
+## Backend reliability upgrade (0.6.0)
+
+Latest verified local results: **89/89 Python unit/integration tests passed**.
+The 40 official intents were exercised through real HTTP and the official MCP
+SDK; strict success **35/40 (87.5%)**, separate feasibility-aware result
+**40/40**, **0 observed constraint violations**, 3.85 mean calls, 527.1 ms mean
+latency and $0 model cost. The five strict failures (5, 15, 20, 29, 34) have
+zero exact matches in the requested city according to an independent scan.
+No changes were made to the supplied records or expected outcomes. These results
+are not a claim of universal correctness or live Gemini performance.
+
+Run `python -m scripts.certify` from the project directory. It uses an isolated
+temporary SQLite database, local loopback-only server, model disabled, and no
+real credentials or orders. The runner checks unit/integration tests, all
+official cases with checkout, actual-HTTP DOM contract if Node is available,
+and persistence after restart. Optional `--browser` requires a preinstalled
+Playwright/Chromium environment. It installs nothing. It prints the strict and
+supplementary metrics separately and fails on unexpected evaluation violations.
+The DOM contract smoke is not a visual browser test.
+
+For an explicitly opted-in **one-request live provider diagnostic**, start the
+existing application with your authorized provider credentials and run
+`python -m scripts.certify --live` in another terminal. It uses a fresh test
+profile, performs a real model-assisted MCP preview, checks all constraints and
+absence of orders, clears the test cart and revokes its token. The synthetic
+account remains in the DB. This may consume provider quota; no key is printed,
+stored or requested by the diagnostic. A local fallback cannot pass this test.
+
+Request-level restrictions persist in SQLite and are checked transactionally
+for every cart increase/replacement, preview, checkout and group import,
+regardless of caller. Reductions/removals remain available, even when new
+restrictions invalidate an existing cart. Cart version checks prevent stale
+edits after profile/reset/external cart changes. Chat consent is bound to the
+presented session; context changes invalidate old previews. Logout revokes the
+bearer token at the server, not just in browser storage. The parser understands
+the tested natural allergy declarations, strictest stated budget/ETA, specific
+cart removal, explicit delivery-city mismatch and invalid quantities; it is
+still bounded, not a guarantee about every phrase or language. All food
+allergen claims rely on dataset labels; cross-contact cannot be verified.
+Simulated ordering only. Public HTTPS deployment, production persistence/load,
+real browser layout and live provider verification remain separate checks.
+
+## Whole-basket marketplace (0.7.0)
+
+Genie now supports explicit combinations such as “Order 2 dosas and 1 idli
+under ₹1000, no peanuts” (up to six distinct recognized dish lines). It searches
+real MCP catalogue results, reserves enough budget for the cheapest eligible
+remaining components, selects high-rated candidates within that budget, rechecks
+their menus, and submits one transactional `add_to_cart(items=[...])` operation.
+The original single-dish tool arguments remain supported. If any component is
+unavailable, invalid, or violates a constraint, the transaction adds nothing.
+The full basket is shown before explicit approval. Alternative/unclear requests
+clarify; this bounded recognizer does not claim support for arbitrary dish names.
+“Show me dosa under ₹300” returns selectable results without adding food. The
+option button explicitly adds the chosen dish ID via authenticated MCP.
+
+Regression suite: 96 tests, including all-or-nothing batch rollback, stale
+versions, budget/allergen checks, two-item natural checkout and read-only search.
+The official local benchmark remains 35/40 strict, 40/40 separately
+feasibility-aware, zero observed constraints violated, 3.85 average calls,
+564.0 ms average local latency and $0 local model cost. See EVAL_RESULTS.json.
+Browser DOM-contract and real MCP/SSE simulation smoke are distinct from actual
+browser layout or live Gemini verification. The official simulator is not a
+real delivery or payment integration.
+
+## Live-provider interpretation correction (0.7.1)
+The live user-session diagnostic reached Gemini successfully but received a
+refusal instead of the eligible spicy vegetarian preview. The original
+diagnostic did not record the rejection reason, so the specific model output
+was not established. The model reconciliation layer now normalizes allergen
+aliases (even if returned in the unverified list), removes unsupported
+model-generated restrictions with no evidence in the request, preserves actual
+unknown exclusions, distinguishes broad food preferences from literal dish
+queries, and uses the exact explicitly stated budget/ETA/quantity/spice values.
+It preserves backend profile, stored constraints, and checkout checks.
+Unresolved allergy language is still handled conservatively. The model is
+asked to emit only specified fields and canonical allergy labels.
+
+The live diagnostic now reports its sanitized decision, effective constraints
+and completed MCP tools, without printing provider credentials or raw provider
+responses. Run it against a restarted private server with the authorized
+provider configured. 102 local automated tests passed; simulated contradictory
+model responses were tested through actual MCP. This is not a substitute for
+the user's live Gemini retry. No real order is placed by the diagnostic.
+Local official benchmark rerun: 35/40 strict, 40/40 supplementary
+feasibility-aware, zero observed violations, 3.85 mean calls, 560.2 ms mean
+latency, $0 local model cost. Actual live Gemini retry remains pending.
+
+### 0.8.0 — Contextual concierge
+
+Genie now sends the configured LLM a bounded, structured snapshot of the
+authenticated cart, current meal constraints, minimal dietary profile, and
+numbered options in the current session. The model proposes typed intent;
+the transaction orchestrator still decides whether each operation is allowed.
+The catalogue supplies actual dish names rather than a fixed demo list.
+
+- Ask for options, compare named dishes, or inspect price, spice, ratings and
+  listed allergens without adding anything. A numbered option can be chosen
+  in chat or through its card. Option references expire after ten minutes and
+  are bound to the authenticated session and cart version; the selected menu
+  is re-read before changing the cart.
+- Rank eligible catalogue candidates by price or ETA before truncating results.
+  Ask for a cheaper or faster replacement without silently changing the
+  existing budget or allergy constraints. If none fits, leave the cart intact.
+- The live composer provides contextual controls rather than fixed sample carts.
+  A read-only answer reports catalogue facts; missing nutrition or ingredient
+  details are identified as unavailable. Illustrative photos do not certify
+  restaurant dishes, ingredients or allergy cross-contact.
+- Actual placing/cancelling remains a separate explicit-consent operation.
+  No invented restaurant reviews, nutrition, real payment or dispatch.
+
+Run `python -m scripts.certify` for isolated regression tests. With a privately
+running configured provider on port 8000, run
+`python -m scripts.certify --live-conversation` to exercise three actual model
+requests: comparison, contextual selection, and a factual cart follow-up.
+The diagnostic uses a separate temporary test user, does not place an order,
+does not print credentials, and may consume provider quota. The previous
+0.7.1 live single-prompt retry was reported successful by the operator; new
+0.8.0 provider and real-browser verification remain distinct from local
+automated tests. AI interpretation is not unrestricted general intelligence;
+ambiguous or unsupported requests can still require clarification.
+ 
+Regression results for 0.8.0: **107 automated tests passed**; 35/40 strict
+official outcomes, 40/40 separately reported feasibility-aware, zero
+observed constraint violations, average 3.85 tool calls, 533.7 ms mean local
+latency, zero provider cost in local mode. HTTP/MCP DOM contract passed
+(including interactive option selection); rendered browser test skipped.
+
+#### 0.8.1 — Grounded reference correction
+
+An operator's live 0.8.0 provider run successfully compared two real catalogue
+items and selected Idli Sambar for ₹272 (estimated 47 min). Its factual
+follow-up incorrectly referred to the expired option list. This release
+separates explicit numbered recommendations, ordinal cart item references,
+and ordinary questions about the currently selected food. Only the current
+request can establish an ordinal reference. The model receives persistent
+meal constraints without transient previous-action or option-number fields.
+Cart facts are read from authenticated MCP, and asking about them cannot
+place an order or refresh an expired option. The existing consent flow is
+unchanged: review again before checkout after a non-confirmation turn.
+Regression tests deliberately simulate a model emitting the stale number.
+Rerun the existing `python -m scripts.certify --live-conversation` with the
+restarted configured provider to verify the fix against the real model.
+
+0.8.1 regression: 110 automated tests passed; 35/40 strict official outcomes,
+40/40 supplementary feasibility-aware, zero observed constraint violations,
+3.85 average calls, 599.7 ms mean local latency. The 0.8.1 provider retry
+has not yet been run against the actual configured model.

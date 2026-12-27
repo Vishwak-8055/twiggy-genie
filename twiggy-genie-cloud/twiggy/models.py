@@ -2,6 +2,7 @@ from typing import Literal, Annotated
 from pydantic import BaseModel, Field, ConfigDict, field_validator, model_validator
 
 City = Literal["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"]
+PaymentMethod = Literal["cod","upi","card","wallet","netbanking"]
 Diet = Literal["veg", "jain", "eggetarian", "nonveg"]
 CENTRES = {"Bengaluru":(12.9716,77.5946),"Mumbai":(19.076,72.8777),"Delhi":(28.6139,77.209),"Hyderabad":(17.385,78.4867),"Chennai":(13.0827,80.2707),"Pune":(18.5204,73.8567)}
 ALLERGENS = {"peanut","tree_nut","dairy","gluten","soy","egg","shellfish"}
@@ -34,6 +35,7 @@ class Signup(Strict):
     email: str = Field(min_length=5,max_length=254,pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
     password: str = Field(min_length=10,max_length=128)
     profile: Profile
+    name: str = Field(default="",max_length=80)
 class Login(Strict):
     email: str = Field(min_length=5,max_length=254)
     password: str = Field(min_length=1,max_length=128)
@@ -106,6 +108,8 @@ class Preview(Strict):
     requires_additional_confirmation: bool
     ready_to_place: bool
     message: str
+    payment_method: PaymentMethod = "cod"
+    payment_status: Literal["SIMULATED_NOT_CHARGED"] = "SIMULATED_NOT_CHARGED"
 class Order(Strict):
     order_id: str
     status: Literal["PLACED","ACCEPTED","PREPARING","OUT_FOR_DELIVERY","DELIVERED","CANCELLED"]
@@ -114,6 +118,8 @@ class Order(Strict):
     city: City
     address: str
     simulated: Literal[True] = True
+    payment_method: PaymentMethod = "cod"
+    payment_status: Literal["SIMULATED_NOT_CHARGED"] = "SIMULATED_NOT_CHARGED"
 
 Positive = Annotated[int,Field(ge=1,le=100000)]
 Qty = Annotated[int,Field(ge=0,le=100)]
@@ -126,6 +132,7 @@ Rating = Annotated[float,Field(ge=0,le=5)]
 class RequestGuard(Strict):
     """Additional per-conversation constraints; may only narrow profile rules."""
     diet: Diet|None=None
+    veg_type: Literal["veg","egg","nonveg"]|None=None
     allergens: list[str]=Field(default_factory=list,max_length=7)
     max_eta_minutes: Minutes|None=None
     min_spice: Spice|None=None
@@ -135,3 +142,8 @@ class RequestGuard(Strict):
     def known(cls,values):
         if not set(values)<=ALLERGENS:raise ValueError("Unknown allergen")
         return sorted(set(values))
+
+
+class BatchItem(Strict):
+    dish_id: str = Field(min_length=1,max_length=40)
+    quantity: Annotated[int,Field(ge=1,le=100)] = 1

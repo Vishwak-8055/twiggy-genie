@@ -1,0 +1,10 @@
+# Twiggy Genie — ORBIT live integration
+The opening runs on the existing website origin, once per browser-tab session on normal root navigation. Existing links containing queries or hashes (including group invitations) bypass the intro. You can skip to Genie at any point, and the header's Orbit link reopens the experience.
+
+Selecting a city and zone hands the selection to the existing app. It is not an order, a profile write, a GPS reading or a verified address. Select **Review and use location**, then review the original profile form. Area coordinates are average catalogue restaurant coordinates representing that zone for simulated ETA. Whole-city uses the existing city-centre behavior. No personal location data is collected. Existing diet/allergens/budget remain the authenticated profile values. Location prefill clears the old address label in the form only, because it may not match the new destination. You can enter an address or change coordinates manually.
+
+**Important:** the existing Commerce API clears the cart and context on profile save. The integration never saves automatically; when the cart is nonempty, the form requires an additional explicit confirmation. Choosing **Keep existing profile** leaves the current profile and cart alone. Search text becomes a draft in the existing chat composer (not an automatic request).
+
+The installer changes only web/index.html by inserting two same-origin script tags and a stylesheet; all other changes are in web/assets/orbit/. It does not modify MCP tools, agent logic, database, auth, secrets, existing assets or deployment. The installer checks for source conflicts, retains backups under the user's home directory, and supports --check and --rollback.
+
+Tests: node web/assets/orbit/tests/bridge.test.cjs and node web/assets/orbit/tests/logic.test.cjs. These exercise actual JavaScript handlers using a DOM harness, not a real Chromium renderer. Full browser rendering and connected LLM workflow must be verified in the existing live website.

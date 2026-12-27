@@ -1,0 +1,9 @@
+# Resonance — Flow refinement
+
+- Hero artwork selects and periodically rotates different eligible catalogue dish families for the active profile. Uses the existing illustrative food photos and labels them. System reduced-motion preference disables automatic rotation.
+- Chat scroll chains to the outer page. Fresh search results are brought into view after the request finishes, and a compact live basket appears next to the composer (above it on narrow screens).
+- The city entrance is a four-second CSS 3D gallery using six existing city thumbnails and eighteen existing catalogue illustrations. Actual catalogue counts are shown. The India map loads the original 3960×3720 image first, increases resolution for high-density large screens, and falls back if needed. OS reduced motion is still honored.
+- Hands-free enables speech output and starts input immediately after consent; silent recognition cycles retry. An accepted hands-free session prewarms a browser-local, echo-suppressed level detector. During speech synthesis sustained microphone energy interrupts playback and starts a new recognition session. Explicit stop, permission failure, leaving Genie, or hiding the tab releases resources. Interrupted sensitive checkout commands still require manual review. Browser speech recognition may use a browser-provided service. No recording is stored by this upgrade.
+- The existing API, MCP, cart, authentication, simulated payment and order confirmation are unchanged.
+
+Verification: syntax checks; mock speech lifecycle, idle retries, acoustic interruption and resource cleanup; six-city/35-zone regression; real isolated HTTP/MCP DOM smoke for search, mini basket and payment/receipt. Real microphone recognition, interruption under speaker echo, and pixel-level browser rendering require verification on the user's browser/hardware. Browser-native recognition is not a guaranteed full-duplex speech system.

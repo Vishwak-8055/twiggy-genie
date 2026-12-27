@@ -15,6 +15,22 @@ class CoreTests(unittest.TestCase):
     def code(self,code,fn,*a,**kw):
         with self.assertRaises(CommerceError) as cm:fn(*a,**kw)
         self.assertEqual(cm.exception.code,code)
+    def test_delivered_review_ownership_and_updates(self):
+        self.c.add(self.u,self.safe.id)
+        order=self.c.place(self.u,self.c.preview(self.u).confirmation_id)
+        self.code("ORDER_NOT_DELIVERED",self.c.review_dish,self.u,order.order_id,self.safe.id,5,"demo")
+        self.code("NOT_FOUND",self.c.review_dish,self.v,order.order_id,self.safe.id,5,"demo")
+        self.now+=61
+        self.code("NOT_FOUND",self.c.review_dish,self.u,order.order_id,"D0000",5,"demo")
+        self.assertEqual(self.c.dish_reviews(self.u,self.safe.id)["count"],0)
+        result=self.c.review_dish(self.u,order.order_id,self.safe.id,5,"Worth selecting in demo.")
+        self.assertEqual(result["count"],1)
+        self.assertEqual(result["average"],5)
+        self.assertEqual(self.c.dish_reviews(self.v,self.safe.id),result)
+        result=self.c.review_dish(self.u,order.order_id,self.safe.id,3,"Updated demo note.")
+        self.assertEqual(result["count"],1)
+        self.assertEqual(result["average"],3)
+        self.assertNotIn(self.u,str(result))
     def test_dataset(self):
         self.assertEqual(len(self.c.catalog.restaurants),120);self.assertEqual(len(self.c.catalog.dishes),3000)
         self.assertEqual(sum(not r.is_open for r in self.c.catalog.restaurants.values()),9)
