@@ -57,8 +57,3 @@ Commerce transactions and payments are simulated. External AI availability, brow
 ---
 
 Built for the Twiggy Genie AI Engineer Challenge.
-EOF
-
-git add README.md
-git commit -m "Add professional repository landing README"
-git push origin main
